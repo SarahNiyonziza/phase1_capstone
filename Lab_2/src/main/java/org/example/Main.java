@@ -1,86 +1,54 @@
 package org.example;
 
+import DAO.*;
+import DatabaseConnection.DatabaseConnection;
+import org.example.Course;
+//import org.example.Enrollment;
+import org.example.Student;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        String url = "jdbc:postgresql://localhost:5432/UniversityStudents";
-        String username = "postgres";
-        String password = "123";
+        Connection conn = DatabaseConnection.getConnection();
 
-        try (Connection conn = DriverManager.getConnection(url, username, password)) {
-            System.out.println("Connected to database");
+        if (conn != null) {
 
+            StudentDAO studentDAO = new StudentDAOImpl(conn);
+            CourseDAO courseDAO = new CourseDAOImpl(conn);
+           // EnrollmentDAO enrollmentDAO = new EnrollmentDAOImpl(conn);
 
+            studentDAO.addStudent(new Student("Pascale", 22));
+            studentDAO.addStudent(new Student("Daella", 21));
 
+            courseDAO.addCourse(new Course("Physics"));
+            courseDAO.addCourse(new Course("OOP"));
 
-
-                    Scanner sc = new Scanner(System.in);
-                    students student = new students();
-                    Course course = new Course();
-                    Enrollements Enrollments = new Enrollements();
-
-                    while (true) {
-                        System.out.println(" UNIVERSITY SYSTEM");
-                        System.out.println("1. Insert Student");
-                        System.out.println("2. List Courses");
-                        System.out.println("3. Update Enrollment");
-                        System.out.println("4. Delete Student");
-                        System.out.println("0. Exit");
-                        System.out.print("Enter choice: ");
-                        int choice = sc.nextInt();
-                        sc.nextLine();
-                        switch (choice) {
-
-                            case 1: {
-                                System.out.print("Enter student name: ");
-                                String Student_name = sc.nextLine();
-                                System.out.print("Enter student age: ");
-                                int Student_age = Integer.parseInt(sc.nextLine());
-                                System.out.print("Enter student_email: ");
-                                String Student_email = sc.nextLine();
-                                student.insertStudent(Student_name,Student_age,Student_email);
-
-                            }break;
-                            case 2:
-                                course.listCourses(conn);
-                                break;
+           // enrollmentDAO.addEnrollment(new Enrollment(1, 1,1));
+            //enrollmentDAO.addEnrollment(new Enrollment(2, 2,2));
 
 
-
-                            case 3 : {
-                                System.out.print("Enter student ID: ");
-                                int sid = sc.nextInt();
-                                System.out.print("Enter old course ID: ");
-                                int oldId = sc.nextInt();
-                                System.out.print("Enter new course ID: ");
-                                int newId = sc.nextInt();
-
-                                Enrollements.updateEnrollments();
-                                System.out.println("Enrollement updated");
-                            }break;
-                            case 4 : {
-                                System.out.print("Enter student ID to delete: ");
-                                int id = sc.nextInt();
-                                student.deleteStudent(id);
-                            }break;
-                            case 0 :{
-                                System.out.println("go back");
-                                System.exit(0);
-                            }
-                            default : System.out.println("Invalid choice.");
-                        }
-                    }
-        }
-        catch (SQLException e) {
-            System.out.println("Connection failed: " + e.getMessage());
-
-        }
+            System.out.println(" Courses:");
+            for (Course c : courseDAO.getAllCourses()) {
+                System.out.println(c.getId() + " - " + c.getCourseName());
             }
 
+            System.out.println(" Students:");
+            for (Student s : studentDAO.getAllStudents()) {
+                System.out.println(s.getId() + " - " + s.getName() + " - " + s.getAge());
+            }
+
+//            System.out.println(" Enrollments:");
+//            for (Enrollment e : enrollmentDAO.getAllEnrollments()) {
+//                System.out.println("Enrollment " + e.getId() +
+//                        ": Student " + e.getStudentId() +
+//                        " → Course " + e.getCourseId());
+//            }
+
+            try { conn.close(); } catch (Exception ex) { ex.printStackTrace(); }
+        } else {
+            System.out.println(" Database connection failed!");
         }
-
-
+    }
+}
