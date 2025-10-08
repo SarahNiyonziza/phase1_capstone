@@ -194,9 +194,7 @@
             return courses;
         }
 
-        /**
-         * Get statistics for undergraduate vs graduate students
-         */
+
         public void showStudentTypeStatistics() {
             System.out.println("\n" + "=".repeat(60));
             System.out.println("STUDENT TYPE STATISTICS");

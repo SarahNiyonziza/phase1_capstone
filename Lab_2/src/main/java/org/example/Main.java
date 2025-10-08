@@ -17,16 +17,16 @@ public class Main {
 
             StudentDAO studentDAO = new StudentDAOImpl(conn);
             CourseDAO courseDAO = new CourseDAOImpl(conn);
-           // EnrollmentDAO enrollmentDAO = new EnrollmentDAOImpl(conn);
+           EnrollmentDAO enrollmentDAO = new EnrollmentDAOImpl(conn);
 
-            studentDAO.addStudent(new Student("Pascale", 22));
-            studentDAO.addStudent(new Student("Daella", 21));
+            studentDAO.addStudent(new Student("sarah", 12));
+            studentDAO.addStudent(new Student("mutoni", 21));
 
-            courseDAO.addCourse(new Course("Physics"));
-            courseDAO.addCourse(new Course("OOP"));
+            courseDAO.addCourse(new Course("kinyarwanda"));
+            courseDAO.addCourse(new Course("english"));
 
-           // enrollmentDAO.addEnrollment(new Enrollment(1, 1,1));
-            //enrollmentDAO.addEnrollment(new Enrollment(2, 2,2));
+           enrollmentDAO.addEnrollment(new Enrollment(1, 1,1));
+            enrollmentDAO.addEnrollment(new Enrollment(2, 2,2));
 
 
             System.out.println(" Courses:");
@@ -38,13 +38,14 @@ public class Main {
             for (Student s : studentDAO.getAllStudents()) {
                 System.out.println(s.getId() + " - " + s.getName() + " - " + s.getAge());
             }
-
-//            System.out.println(" Enrollments:");
-//            for (Enrollment e : enrollmentDAO.getAllEnrollments()) {
-//                System.out.println("Enrollment " + e.getId() +
-//                        ": Student " + e.getStudentId() +
-//                        " → Course " + e.getCourseId());
-//            }
+            System.out.println(" Enrollments:");
+           for (Enrollment e : enrollmentDAO.getAllEnrollments()) {
+              System.out.println("Enrollment " + e.getId() +
+                      ": Student " + e.getStudentId() +
+                      " → Course " + e.getCourseId());
+              Enrollment e1=new Enrollment(e.getId(),e.getStudentId(),e.getCourseId());
+              enrollmentDAO.getAllEnrollments();
+           }
 
             try { conn.close(); } catch (Exception ex) { ex.printStackTrace(); }
         } else {

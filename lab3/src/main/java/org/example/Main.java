@@ -1,17 +1,84 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import DAO.*;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+import java.sql.Connection;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Connection conn = databaseConnection.DatabaseConnection.getConnection();
+        if (conn == null) {
+            System.out.println("Cannot start app — DB not connected.");
+            return;
+        }
+
+        StudentDAO studentDao = new StudentDAOImpl(conn);
+        CourseDAO courseDao = new CourseDaoImpl(conn);
+        EnrollmentDAO enrollmentDao = new EnrollmentDaoImpl(conn) {
+        };
+
+
+        Scanner sc = new Scanner(System.in);
+        while (true) {
+            System.out.println("UNIVERSITY MANAGEMENT ");
+            System.out.println("1. Add Student");
+            System.out.println("2. Add Course");
+            System.out.println("3. Enroll Student in Course");
+            System.out.println("4. View All Students");
+            System.out.println("5. View All Courses");
+            System.out.println("6. View All Enrollments");
+            System.out.println("7. Delete Student");
+            System.out.println("8. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1 -> {
+                    System.out.print("Student Name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Age: ");
+                    int age = sc.nextInt();
+                    studentDao.addStudent(new Student(name, age));
+                }
+                case 2 -> {
+                    System.out.print("Course Name: ");
+                    String cname = sc.nextLine();
+                    courseDao.addCourse(new Course(cname));
+                }
+                case 3 -> {
+                    System.out.print("Student ID: ");
+                    int sid = sc.nextInt();
+                    System.out.print("Course ID: ");
+                    int cid = sc.nextInt();
+                    enrollmentDao.enrollStudent(new Enrollment(sid, cid));
+                }
+                case 4 -> {
+                    List<Student> students = studentDao.getAllStudents();
+                    students.forEach(System.out::println);
+                }
+                case 5 -> {
+                    List<Course> courses = courseDao.getAllCourses();
+                    courses.forEach(System.out::println);
+                }
+                case 6 -> {
+                    List<Enrollment> enrollments = enrollmentDao.getAllEnrollments();
+                    enrollments.forEach(System.out::println);
+                }
+                case 7 -> {
+                    System.out.print("Enter Student ID to delete: ");
+                    int id = sc.nextInt();
+                    studentDao.deleteStudent(id);
+                }
+                case 8 -> {
+                    System.out.println("Exiting...");
+                    System.exit(0);
+                }
+                default -> System.out.println(" Invalid option!");
+            }
         }
     }
 }
