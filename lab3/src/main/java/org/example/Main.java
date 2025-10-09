@@ -51,10 +51,10 @@ public class Main {
                 }
                 case 3 -> {
                     System.out.print("Student ID: ");
-                    int sid = sc.nextInt();
+                    int student_id = sc.nextInt();
                     System.out.print("Course ID: ");
-                    int cid = sc.nextInt();
-                    enrollmentDao.enrollStudent(new Enrollment(sid, cid));
+                    int ccourse_id = sc.nextInt();
+                    enrollmentDao.enrollStudent(new Enrollment(student_id, ccourse_id));
                 }
                 case 4 -> {
                     List<Student> students = studentDao.getAllStudents();
