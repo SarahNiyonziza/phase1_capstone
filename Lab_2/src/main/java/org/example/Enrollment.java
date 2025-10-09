@@ -20,3 +20,8 @@ public class Enrollment {
     public int getStudentId() { return studentId; }
     public int getCourseId() { return courseId; }
 }
+
+
+
+
+

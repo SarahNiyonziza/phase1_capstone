@@ -42,7 +42,21 @@ public class EnrollmentDAOImpl implements EnrollmentDAO {
                         rs.getInt("id"),
                         rs.getInt("student_id"),
                         rs.getInt("course_id")));
-            }
+
+
+
+
+
+                    String sql1 = """
+            SELECT e.id AS enrollment_id,
+                   s.id AS student_id, s.name AS student_name, s.age AS student_age,
+                   c.id AS course_id, c.course_name, c.credits
+            FROM enrollments e
+            JOIN students s ON e.student_id = s.id
+            JOIN courses c ON e.course_id = c.id
+            """;
+
+                }
         } catch (SQLException e) {
             e.printStackTrace();
         }

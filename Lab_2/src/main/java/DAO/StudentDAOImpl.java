@@ -13,6 +13,7 @@ public class StudentDAOImpl implements StudentDAO {
     private Connection conn;
 
     public StudentDAOImpl(Connection conn) {
+
         this.conn = conn;
     }
 
@@ -23,7 +24,7 @@ public class StudentDAOImpl implements StudentDAO {
             pstmt.setString(1, student.getName());
             pstmt.setInt(2, student.getAge());
             pstmt.executeUpdate();
-            System.out.println(" Student added!");
+            System.out.println("New  Student  added!");
         } catch (SQLException e) {
             e.printStackTrace();
         }

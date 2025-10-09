@@ -3,11 +3,12 @@ package org.example;
 import DAO.*;
 import DatabaseConnection.DatabaseConnection;
 import org.example.Course;
-//import org.example.Enrollment;
+import org.example.Enrollment;
 import org.example.Student;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -19,17 +20,21 @@ public class Main {
             CourseDAO courseDAO = new CourseDAOImpl(conn);
            EnrollmentDAO enrollmentDAO = new EnrollmentDAOImpl(conn);
 
-            studentDAO.addStudent(new Student("sarah", 12));
-            studentDAO.addStudent(new Student("mutoni", 21));
+            studentDAO.addStudent(new Student("aline", 19));
+            studentDAO.addStudent(new Student("lorisse", 30));
 
-            courseDAO.addCourse(new Course("kinyarwanda"));
-            courseDAO.addCourse(new Course("english"));
-
-           enrollmentDAO.addEnrollment(new Enrollment(1, 1,1));
-            enrollmentDAO.addEnrollment(new Enrollment(2, 2,2));
+            courseDAO.addCourse(new Course("science"));
+            courseDAO.addCourse(new Course("french"));
 
 
-            System.out.println(" Courses:");
+            System.out.println("all enrollement");
+
+
+//           enrollmentDAO.addEnrollment(new Enrollment(1, 1,1));
+//            enrollmentDAO.addEnrollment(new Enrollment(2, 2,2));
+
+
+
             for (Course c : courseDAO.getAllCourses()) {
                 System.out.println(c.getId() + " - " + c.getCourseName());
             }
@@ -39,13 +44,18 @@ public class Main {
                 System.out.println(s.getId() + " - " + s.getName() + " - " + s.getAge());
             }
             System.out.println(" Enrollments:");
-           for (Enrollment e : enrollmentDAO.getAllEnrollments()) {
-              System.out.println("Enrollment " + e.getId() +
-                      ": Student " + e.getStudentId() +
-                      " → Course " + e.getCourseId());
-              Enrollment e1=new Enrollment(e.getId(),e.getStudentId(),e.getCourseId());
-              enrollmentDAO.getAllEnrollments();
-           }
+            System.out.println("Enrollments:");
+            List<Enrollment> enrollments = enrollmentDAO.getAllEnrollments();
+            for (Enrollment e : enrollments) {
+                System.out.println("Enrollment " + e.getId() +
+                        ": Student " + e.getStudentId() +
+                        " → Course " + e.getCourseId());
+            }
+            enrollmentDAO.addEnrollment(new Enrollment(1, 1, 1));
+            enrollmentDAO.addEnrollment(new Enrollment(2, 2, 2));
+
+
+
 
             try { conn.close(); } catch (Exception ex) { ex.printStackTrace(); }
         } else {
