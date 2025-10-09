@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 
 class Student extends Person {
-    private String level;  // e.g. "Undergraduate" or "Graduate"
+    private String level;
     private final List<Double> grades;
 
     public Student(String id, String name, String email, String level) {
@@ -14,25 +14,37 @@ class Student extends Person {
     }
 
     public void addGrade(double grade) {
+
         grades.add(grade);
     }
 
-    public List<Double> getGrades() {
+    public List<Double> getGrades()
+    {
+
         return grades;
     }
 
-    public String getLevel() { return level; }
-    public void setLevel(String level) { this.level = level; }
+    public String getLevel() {
+
+        return level;
+    }
+    public void setLevel(String level) {
+
+        this.level = level;
+    }
 
     public double calculateGPA() {
-        if (grades.isEmpty()) return 0.0;
+        if (grades.isEmpty())
+            return 0.0;
         double sum = 0;
-        for (double g : grades) sum += g;
+        for (double g : grades)
+            sum += g;
         return sum / grades.size();
     }
 
     @Override
     public String toString() {
         return super.toString() + ", Level: " + level + ", GPA: " + calculateGPA();
+
     }
 }

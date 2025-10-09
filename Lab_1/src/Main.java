@@ -41,17 +41,15 @@ public class Main {
         enrollmentService.enrollStudent("CS301", grad1);
         enrollmentService.enrollStudent("CS301", grad2);
 
-        // Show course rosters
-        enrollmentService.showDetailedRoster("CS101");
-        enrollmentService.showDetailedRoster("CS201");
-        enrollmentService.showDetailedRoster("CS301");
 
-        enrollmentService.showAllCourseStats();
+
+
+
 
         List<Student> students = List.of(u1, u2, grad1, grad2);
-        System.out.println("\nGPA Calculations (Polymorphism):");
+        System.out.println("GPA Calculations:");
         for (Student s : students) {
-            System.out.println(s.getName() + " → GPA: " + String.format("%.2f", s.calculateGPA()));
+            System.out.println(s.getName() + " GPA: " + String.format("%.2f", s.calculateGPA()));
         }
     }
 }

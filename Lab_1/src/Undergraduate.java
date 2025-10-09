@@ -1,10 +1,7 @@
 
     import java.util.List;
 
-    /**
-     * Undergraduate student class - extends Student
-     * Uses standard 4.0 GPA scale (simple average)
-     */
+
     class Undergraduate extends Student {
         private String major;
         private int year; // 1 = Freshman, 2 = Sophomore, 3 = Junior, 4 = Senior
@@ -33,11 +30,7 @@
             this.year = year;
         }
 
-        /**
-         * Calculate GPA for undergraduates using simple average
-         * Standard 4.0 scale (unweighted)
-         * @return GPA as double
-         */
+
         @Override
         public double calculateGPA() {
             List<Double> grades = getGrades();

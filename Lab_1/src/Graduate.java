@@ -39,13 +39,6 @@
             this.thesisTitle = thesisTitle;
         }
 
-        /**
-         * Calculate GPA for graduate students using weighted average
-         * Recent grades (last half) have 60% weight
-         * Earlier grades (first half) have 40% weight
-         * This reflects improvement and recent performance
-         * @return GPA as double
-         */
         @Override
         public double calculateGPA() {
             List<Double> grades = getGrades();
@@ -86,11 +79,7 @@
             }
         }
 
-        /**
-         * Check if graduate student is in good standing
-         * Graduate students must maintain GPA >= 3.0
-         * @return true if in good standing
-         */
+
         public boolean isInGoodStanding() {
             return calculateGPA() >= 3.0;
         }

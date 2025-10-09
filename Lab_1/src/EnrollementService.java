@@ -24,10 +24,7 @@
             this.studentCourses = new HashMap<>();
         }
 
-        /**
-         * Enroll a student in a course
-         * Uses List to maintain order of enrollment
-         */
+
         public void enrollStudent(String courseCode, Student student) {
             // Add to course enrollments (List)
             courseEnrollments.putIfAbsent(courseCode, new ArrayList<>());
@@ -40,64 +37,43 @@
                 System.out.println("✗ " + student.getName() + " is already enrolled in " + courseCode);
             }
 
-            // Add to all students set (prevents duplicates)
+
             allStudents.add(student);
 
-            // Track which courses the student is enrolled in (Set - no duplicate courses)
+
             studentCourses.putIfAbsent(student.getId(), new HashSet<>());
             studentCourses.get(student.getId()).add(courseCode);
         }
 
-        /**
-         * Assign an instructor to a course
-         * Uses Map for quick lookup
-         */
         public void assignInstructor(String courseCode, Instructor instructor) {
             instructorAssignments.put(courseCode, instructor);
             System.out.println("✓ Assigned " + instructor.getName() + " to teach " + courseCode);
         }
 
-        /**
-         * Get all students enrolled in a course
-         * Returns List (maintains enrollment order)
-         */
         public List<Student> getCourseRoster(String courseCode) {
             return courseEnrollments.getOrDefault(courseCode, new ArrayList<>());
         }
 
-        /**
-         * Get instructor assigned to a course
-         * Uses Map for O(1) lookup
-         */
+
         public Instructor getInstructor(String courseCode) {
             return instructorAssignments.get(courseCode);
         }
 
-        /**
-         * Get all courses a student is enrolled in
-         * Returns Set (no duplicates)
-         */
         public Set<String> getStudentCourses(String studentId) {
             return studentCourses.getOrDefault(studentId, new HashSet<>());
         }
 
-        /**
-         * Get total number of unique students
-         * Uses Set to ensure uniqueness
-         */
         public int getTotalUniqueStudents() {
             return allStudents.size();
         }
 
-        /**
-         * Drop a student from a course
-         */
+
         public void dropStudent(String courseCode, Student student) {
             List<Student> enrolledStudents = courseEnrollments.get(courseCode);
             if (enrolledStudents != null && enrolledStudents.remove(student)) {
                 System.out.println("✓ Dropped " + student.getName() + " from " + courseCode);
 
-                // Remove from student's course set
+
                 Set<String> courses = studentCourses.get(student.getId());
                 if (courses != null) {
                     courses.remove(courseCode);
@@ -107,9 +83,7 @@
             }
         }
 
-        /**
-         * Show detailed roster for a course
-         */
+
         public void showDetailedRoster(String courseCode) {
             System.out.println("\n" + "=".repeat(60));
             System.out.println("COURSE ROSTER: " + courseCode);
@@ -132,9 +106,7 @@
             System.out.println("=".repeat(60));
         }
 
-        /**
-         * Show all courses and their enrollment counts
-         */
+
         public void showAllCourseStats() {
             System.out.println("\n" + "=".repeat(60));
             System.out.println("ALL COURSE STATISTICS");
@@ -153,9 +125,7 @@
             System.out.println("=".repeat(60));
         }
 
-        /**
-         * Show all courses for a specific student
-         */
+
         public void showStudentSchedule(Student student) {
             System.out.println("\n" + "=".repeat(60));
             System.out.println("STUDENT SCHEDULE: " + student.getName());
@@ -178,10 +148,6 @@
             System.out.println("=".repeat(60));
         }
 
-        /**
-         * Find all courses taught by a specific instructor
-         * Returns Set of course codes
-         */
         public Set<String> getInstructorCourses(String instructorId) {
             Set<String> courses = new HashSet<>();
 
